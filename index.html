@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Youssef Haitham — Data Analyst &amp; BI Developer</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Inter & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#0a0f1a',
+                        },
+                        ocean: {
+                            950: '#051722',
+                            900: '#071f2d',
+                            850: '#0a293b',
+                            800: '#0e354b',
+                        },
+                        cyanbrand: '#29d8ff'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dark Slate Data-Analysis Doodle Wallpaper (WhatsApp Doodle Art Style) */
+        .ocean-hero-bg {
+            background-color: #17212D;
+            background-image: url('assets/data_doodle_bg.svg'), url('data_doodle_bg.svg');
+            background-size: 520px 520px;
+            background-repeat: repeat;
+            background-position: top center;
+        }
+        /* Arch / Tombstone Portrait Frame */
+        .arch-frame {
+            border-radius: 135px 135px 24px 24px;
+            border: 3px solid #29d8ff;
+            box-shadow: 0 0 38px rgba(41, 216, 255, 0.35), inset 0 0 20px rgba(6, 26, 38, 0.1);
+        }
+        /* High-Definition & Crisp Image Rendering */
+        img {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: auto;
+            -ms-interpolation-mode: bicubic;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        .header-logo-img {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: high-quality;
+            filter: contrast(104%);
+        }
+    </style>
+</head>
+<body class="ocean-hero-bg text-slate-100 font-sans antialiased selection:bg-[#29d8ff] selection:text-[#051923] min-h-screen overflow-x-hidden">
+
+    <!-- =================================================================
+         1. INSTITUTIONAL HEADER BAR (Mobile-Optimized Layout)
+         ================================================================= -->
+    <header class="w-full pt-5 pb-3 px-4 sm:px-8 border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
+            
+            <!-- Left Institutional Badge: DiGiLiANS · الرواد الرقميون -->
+            <div class="flex items-center gap-3.5 w-full md:w-auto justify-center md:justify-start">
+                <div class="w-[52px] h-[52px] sm:w-[60px] sm:h-[60px] flex items-center justify-center shrink-0 transition-transform hover:scale-105">
+                    <img 
+                        src="assets/digilians.jpg" 
+                        onerror="this.onerror=null;this.src='digilians.jpg';"
+                        alt="DiGiLiANS Logo" 
+                        class="w-full h-full object-contain header-logo-img"
+                    >
+                </div>
+                <div class="leading-tight text-center md:text-left">
+                    <div class="text-base sm:text-lg font-bold text-[#29d8ff] tracking-tight flex items-center justify-center md:justify-start gap-1.5">
+                        <span dir="rtl" lang="ar">الرواد الرقميون</span>
+                        <span>&middot;</span>
+                        <span>DiGiLiANS</span>
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">
+                        AI &amp; Data Analysis Track
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Institutional Partner Badges -->
+            <div class="flex flex-wrap items-center justify-center md:justify-end gap-3.5 sm:gap-6 w-full md:w-auto">
+                
+                <!-- Partner 1: الأكاديمية العسكرية المصرية -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <div class="w-[48px] h-[48px] sm:w-[56px] sm:h-[56px] flex items-center justify-center shrink-0 transition-transform hover:scale-105">
+                        <img 
+                            src="assets/military_academy.jpg"
+                            onerror="this.onerror=null;this.src='military_academy.png';"
+                            alt="الأكاديمية العسكرية المصرية Crest" 
+                            class="w-full h-full object-contain header-logo-img"
+                        >
+                    </div>
+                    <div dir="rtl" lang="ar" class="text-right leading-snug text-xs sm:text-sm font-bold text-white">
+                        <div>الأكاديمية العسكرية</div>
+                        <div>المصرية</div>
+                    </div>
+                </div>
+
+                <!-- Vertical Divider -->
+                <div class="h-10 sm:h-12 w-px bg-white/20 hidden sm:block"></div>
+
+                <!-- Partner 2: وزارة الاتصالات وتكنولوجيا المعلومات -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <div class="w-[48px] h-[48px] sm:w-[56px] sm:h-[56px] flex items-center justify-center shrink-0 transition-transform hover:scale-105">
+                        <img 
+                            src="assets/mcit.jpg" 
+                            onerror="this.onerror=null;this.src='mcit.jpg';"
+                            alt="وزارة الاتصالات وتكنولوجيا المعلومات Logo" 
+                            class="w-full h-full object-contain header-logo-img"
+                        >
+                    </div>
+                    <div dir="rtl" lang="ar" class="text-right leading-snug text-xs sm:text-sm font-bold text-white">
+                        <div>وزارة الاتصالات</div>
+                        <div>وتكنولوجيا المعلومات</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container (Roomy & Clean for Mobile & Desktop) -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-12 sm:space-y-14">
+
+        <!-- =================================================================
+             2. HERO HEADER SECTION WITH ARCH-FRAMED PORTRAIT
+             ================================================================= -->
+        <section class="flex flex-col items-center text-center space-y-6">
+            
+            <!-- Arch-Framed Formal Portrait -->
+            <div class="relative group">
+                <div class="arch-frame w-[240px] h-[285px] sm:w-[270px] sm:h-[320px] overflow-hidden bg-gradient-to-b from-[#e4ecf1] to-[#cfdbe3] relative shadow-2xl">
+                    <img 
+                        id="profile-photo"
+                        src="assets/profile.jpg" 
+                        onerror="this.onerror=null;this.src='profile.jpg';"
+                        alt="Youssef Haitham — Formal Portrait" 
+                        class="w-full h-full object-cover object-top mix-blend-multiply scale-[1.03] transition-transform duration-500 group-hover:scale-[1.06]"
+                    >
+                </div>
+            </div>
+
+            <!-- Name & Pill Role Badge -->
+            <div class="space-y-3.5 pt-1">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white hero-title">
+                    Youssef Haitham
+                </h1>
+                <div>
+                    <span class="inline-flex items-center px-5 py-1.5 rounded-full text-sm sm:text-base font-bold text-[#29d8ff] bg-[#082636] border border-[#29d8ff]/50 shadow-md">
+                        Data Analyst
+                    </span>
+                </div>
+            </div>
+
+            <!-- Centered Bio Paragraph (Enlarged for readability) -->
+            <p class="max-w-2xl text-base sm:text-lg md:text-[19px] text-slate-200 hero-bio leading-relaxed font-normal px-2">
+                Data Analyst with a Business Administration background skilled in SQL, Power BI, Python, and Excel. Proven ability to clean complex datasets, build automated pipelines, and deliver interactive BI dashboards that support data-driven decisions.
+            </p>
+
+            <!-- Primary CTA Button -->
+            <div class="flex items-center justify-center pt-2 w-full">
+                <a href="mailto:youssef.haitham88@gmail.com?subject=Data%20Analytics%20Opportunity" class="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-base sm:text-lg font-bold text-[#051923] bg-[#29d8ff] hover:bg-[#5ce1ff] active:scale-[0.98] shadow-lg shadow-[#29d8ff]/25 transition-all">
+                    <span>Get in touch</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. PORTFOLIO LINKS (2x2 Balanced Grid, Touch-Friendly)
+             ================================================================= -->
+        <section aria-labelledby="links-heading" class="space-y-4">
+            <div class="flex items-center justify-between px-1">
+                <h2 id="links-heading" class="text-sm sm:text-base font-bold uppercase tracking-wider text-slate-300">
+                    Portfolio Links
+                </h2>
+                <button onclick="copyPortfolioLink()" class="text-xs sm:text-sm font-semibold text-slate-400 hover:text-[#29d8ff] inline-flex items-center gap-1.5 transition-colors">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="copy-label">Copy URL</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Card 1: CV -->
+                <a href="https://drive.google.com/file/d/1_Fad3NUIFw07q9KYa_Jz3SFJFGKtzFFC/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#082231]/95 border border-white/10 hover:border-[#29d8ff]/50 hover:bg-[#0b2c3f] hover:-translate-y-0.5 transition-all shadow-md">
+                    <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-regular fa-file-pdf text-xl"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors">
+                            CV
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 truncate mt-0.5">
+                            Read the PDF
+                        </p>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm text-slate-400 group-hover:text-[#29d8ff] transition-colors"></i>
+                </a>
+
+                <!-- Card 2: Projects I Worked In -->
+                <a href="#projects" class="group flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#082231]/95 border border-white/10 hover:border-[#29d8ff]/50 hover:bg-[#0b2c3f] hover:-translate-y-0.5 transition-all shadow-md">
+                    <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-chart-pie text-xl"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors">
+                            Projects I Worked In
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 truncate mt-0.5">
+                            Meridian &bull; Super Sales BI
+                        </p>
+                    </div>
+                    <i class="fa-solid fa-arrow-down text-sm text-slate-400 group-hover:text-[#29d8ff] transition-colors"></i>
+                </a>
+
+                <!-- Card 3: GitHub -->
+                <a href="https://github.com/YH-DataAnalyst" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#082231]/95 border border-white/10 hover:border-[#29d8ff]/50 hover:bg-[#0b2c3f] hover:-translate-y-0.5 transition-all shadow-md">
+                    <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-xl bg-slate-500/15 text-slate-200 border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-brands fa-github text-xl"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors">
+                            GitHub
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 truncate mt-0.5">
+                            github.com/YH-DataAnalyst
+                        </p>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm text-slate-400 group-hover:text-[#29d8ff] transition-colors"></i>
+                </a>
+
+                <!-- Card 4: LinkedIn -->
+                <a href="https://linkedin.com/in/yhm2000" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#082231]/95 border border-white/10 hover:border-[#29d8ff]/50 hover:bg-[#0b2c3f] hover:-translate-y-0.5 transition-all shadow-md">
+                    <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-brands fa-linkedin-in text-xl"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors">
+                            LinkedIn
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 truncate mt-0.5">
+                            linkedin.com/in/yhm2000
+                        </p>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm text-slate-400 group-hover:text-[#29d8ff] transition-colors"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. PROJECTS I WORKED IN (Meridian Retail Group & Super Sales)
+             ================================================================= -->
+        <section id="projects" aria-labelledby="project-heading" class="space-y-8 scroll-mt-16">
+            <div class="border-b-2 border-[#29d8ff]/40 pb-3 flex items-center justify-between">
+                <h2 id="project-heading" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
+                    <i class="fa-solid fa-folder-open text-[#29d8ff]"></i>
+                    <span class="underline decoration-[#29d8ff] underline-offset-8">Projects I Worked In</span>
+                </h2>
+                <span class="text-xs sm:text-sm font-semibold text-slate-400">2 Case Studies</span>
+            </div>
+
+            <!-- PROJECT 1: Meridian Retail Group -->
+            <article class="rounded-3xl bg-[#082231]/95 border border-white/10 overflow-hidden shadow-2xl">
+                <div class="p-5 sm:p-8 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#29d8ff]/15 text-[#29d8ff] border border-[#29d8ff]/35">
+                            <i class="fa-solid fa-award"></i> DIGILIANS Capstone Project
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold text-slate-300">
+                            Power BI &bull; Power Query &bull; SQL &bull; Python
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+                        Meridian Retail Group — Smart Supply Chain BI
+                    </h3>
+
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+                        End-to-end data profiling, non-destructive Power Query (M) cleaning pipeline (<strong class="text-[#29d8ff]">"Never delete a row — flag it"</strong>), 6-group Validation Gate, Star Schema modeling, and executive Power BI diagnostic reporting.
+                    </p>
+
+                    <!-- Key Architecture Highlights (Mobile Responsive Grid) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="p-3.5 rounded-2xl bg-[#051824] border border-white/10 text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-[#29d8ff]">$30.77M</div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">57,349 Orders Modeled</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#051824] border border-white/10 text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">0 Errors</div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">6-Group Validation Gate</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#051824] border border-white/10 text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-sky-300">100% Governed</div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">Non-Destructive ETL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actual High-Resolution Project Infographic Photo -->
+                <div class="px-4 pb-5 sm:px-8 sm:pb-8">
+                    <div onclick="openInfographicModal()" role="button" tabindex="0" aria-label="View full-size infographic poster" class="group relative rounded-2xl overflow-hidden border border-white/15 bg-white cursor-pointer shadow-2xl">
+                        <img 
+                            src="assets/meridian_infographic.jpg" 
+                            onerror="this.onerror=null;this.src='meridian_infographic.jpg';"
+                            alt="Meridian Retail Group — Smart Supply Chain BI Infographic" 
+                            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+                        >
+                        <!-- Hover Overlay Button -->
+                        <div class="absolute inset-0 bg-[#051722]/50 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#29d8ff] text-[#051923] font-bold text-sm sm:text-base shadow-2xl transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                                <i class="fa-solid fa-expand"></i>
+                                <span>View full-size infographic</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm">
+                        <a href="https://mostafaabdelmohsen1.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-bold text-slate-200 hover:text-[#29d8ff] transition-colors break-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-[#29d8ff]"></i>
+                            <span>Live App: mostafaabdelmohsen1.pythonanywhere.com</span>
+                        </a>
+                        <button onclick="openInfographicModal()" class="inline-flex items-center gap-1.5 font-bold text-[#29d8ff] hover:underline self-start sm:self-auto">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>Click to expand full poster</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 2: Super Sales Performance & Profitability Intelligence Dashboard -->
+            <article class="rounded-3xl bg-[#082231]/95 border border-white/10 overflow-hidden shadow-2xl">
+                <div class="p-5 sm:p-8 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-500/15 text-amber-400 border border-amber-500/35">
+                            <i class="fa-solid fa-chart-line"></i> Power BI &bull; Sales Intelligence
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold text-slate-300">
+                            Power BI &bull; DAX &bull; Interactive Modeling &bull; Excel
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+                        Super Sales Performance &amp; Profitability Intelligence Dashboard
+                    </h3>
+
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+                        Developed a comprehensive, interactive Power BI business intelligence dashboard analyzing <strong class="text-[#29d8ff]">$2.30M</strong> in enterprise revenue. The tool visualizes end-to-end retail sales health, operational volume, seasonality trends, and geographic profit distribution to isolate performance drivers and revenue leakage.
+                    </p>
+
+                    <!-- Key Metrics Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="p-3.5 rounded-2xl bg-[#051824] border border-white/10 text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-amber-400">$2.30M</div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">Total Sales Analyzed</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#051824] border border-white/10 text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">$286.40K</div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">Total Net Profit (5K Orders)</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#051824] border border-white/10 text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-[#29d8ff]">793</div>
+                            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">Total Customers Tracked</div>
+                        </div>
+                    </div>
+
+                    <!-- Key Features & Technical Stack Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="p-4 rounded-2xl bg-[#061c2b] border border-white/10 space-y-1.5">
+                            <div class="text-xs font-bold text-[#29d8ff] uppercase tracking-wider">01. Advanced Visual Canvas</div>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Dual-axis combo chart for macro trend visibility, spatial geographic map, and high-level card components for core business KPIs.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#061c2b] border border-white/10 space-y-1.5">
+                            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">02. Dynamic UX Controls</div>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Custom toggle controls (<em class="text-amber-300">"Show Profit" / "Show Sales"</em>) with interactive filters for personalized corporate exploration.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#061c2b] border border-white/10 space-y-1.5">
+                            <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider">03. Profit Leakage Insights</div>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Uncovered that while Copiers &amp; Phones lead margins, Tables &amp; Bookcases operate at a net loss; tracked high-value accounts (Sean Miller with $25.04K).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clickable Project Slide Preview -->
+                <div class="px-4 pb-5 sm:px-8 sm:pb-8">
+                    <div onclick="openSuperSalesModal()" role="button" tabindex="0" aria-label="View full-size Super Sales project presentation" class="group relative rounded-2xl overflow-hidden border border-white/15 bg-white cursor-pointer shadow-2xl">
+                        <img 
+                            src="assets/super_sales_overview.jpg" 
+                            onerror="this.onerror=null;this.src='super_sales_overview.jpg';"
+                            alt="Super Sales Performance &amp; Profitability Intelligence Dashboard" 
+                            class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+                        >
+                        <!-- Hover Overlay Button -->
+                        <div class="absolute inset-0 bg-[#051722]/50 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 text-[#051923] font-bold text-sm sm:text-base shadow-2xl transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                                <i class="fa-solid fa-expand"></i>
+                                <span>View all 3 presentation slides</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm">
+                        <span class="text-slate-300 font-medium">
+                            <i class="fa-solid fa-layer-group text-amber-400 mr-1.5"></i> Includes Architecture, Features &amp; Business Insights
+                        </span>
+                        <button onclick="openSuperSalesModal()" class="inline-flex items-center gap-1.5 font-bold text-amber-400 hover:underline self-start sm:self-auto">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>Click to expand full slides (3 slides)</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- =================================================================
+             5. CERTIFICATIONS SECTION
+             ================================================================= -->
+        <section id="certifications" aria-labelledby="certifications-heading" class="space-y-6 scroll-mt-16">
+            <div class="border-b-2 border-[#29d8ff]/40 pb-3 flex items-center justify-between">
+                <h2 id="certifications-heading" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
+                    <i class="fa-solid fa-certificate text-[#29d8ff]"></i>
+                    <span class="underline decoration-[#29d8ff] underline-offset-8">Certifications</span>
+                </h2>
+                <span class="text-xs sm:text-sm font-semibold text-slate-400">6 Professional Certificates</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- Cert 1: Microsoft Certified: Power BI Data Analyst Associate (PL-300) -->
+                <div class="p-5 rounded-2xl bg-[#082231]/95 border border-amber-400/35 hover:border-[#29d8ff]/60 transition-all flex flex-col justify-between shadow-lg group">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-400 border border-amber-400/30 flex items-center justify-center shrink-0 text-xl font-bold">
+                                    <i class="fa-brands fa-microsoft"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors leading-snug">
+                                        Power BI Data Analyst Associate
+                                    </h3>
+                                    <p class="text-xs text-slate-400 font-medium mt-0.5">
+                                        Microsoft Certified &bull; Role-Based Credential
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35 shrink-0">
+                                PL-300
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Official Microsoft certification validating expertise in preparing data, modeling data, visualizing &amp; analyzing insights, and managing &amp; securing Power BI analytics solutions.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 mt-3 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">ID: 8B9631478002B3E7</span>
+                        <a href="https://learn.microsoft.com/api/credentials/share/en-us/YoussefHaitham-7541/8B9631478002B3E7?sharingId=472C8C49FBBD545" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#29d8ff] hover:underline">
+                            <span>Verify Credential</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 2: Microsoft SQL Server -->
+                <div class="p-5 rounded-2xl bg-[#082231]/95 border border-white/10 hover:border-[#29d8ff]/50 transition-all flex flex-col justify-between shadow-lg group">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-[#00a4ef]/15 text-[#00a4ef] border border-[#00a4ef]/30 flex items-center justify-center shrink-0 text-xl font-bold">
+                                    <i class="fa-brands fa-microsoft"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors leading-snug">
+                                        Microsoft SQL Server
+                                    </h3>
+                                    <p class="text-xs text-slate-400 font-medium mt-0.5">
+                                        Microsoft &bull; Coursera &bull; 5 Courses
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#00a4ef]/15 text-[#00a4ef] border border-[#00a4ef]/30 shrink-0">
+                                Aug 2026
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Proficiency in T-SQL query optimization, relational database design, transactions, indexing &amp; execution plan analysis, database security, and BI tool integration.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 mt-3 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">ID: MNFLCXTBP4XR</span>
+                        <a href="https://coursera.org/verify/professional-cert/MNFLCXTBP4XR" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#29d8ff] hover:underline">
+                            <span>Verify Credential</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 3: Google Advanced Data Analytics -->
+                <div class="p-5 rounded-2xl bg-[#082231]/95 border border-white/10 hover:border-[#29d8ff]/50 transition-all flex flex-col justify-between shadow-lg group">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0 text-xl font-bold">
+                                    <i class="fa-brands fa-google"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors leading-snug">
+                                        Google Advanced Data Analytics
+                                    </h3>
+                                    <p class="text-xs text-slate-400 font-medium mt-0.5">
+                                        Google &bull; Coursera &bull; 7 Courses
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0">
+                                Aug 2026
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Advanced data exploration, statistical analysis, Python data modeling, regression analysis, machine learning algorithms, and predictive modeling for insights.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 mt-3 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">ID: 4IRQOO5DC1YQ</span>
+                        <a href="https://coursera.org/verify/professional-cert/4IRQOO5DC1YQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#29d8ff] hover:underline">
+                            <span>Verify Credential</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 4: Google Data Analytics -->
+                <div class="p-5 rounded-2xl bg-[#082231]/95 border border-white/10 hover:border-[#29d8ff]/50 transition-all flex flex-col justify-between shadow-lg group">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 text-xl font-bold">
+                                    <i class="fa-brands fa-google"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors leading-snug">
+                                        Google Data Analytics
+                                    </h3>
+                                    <p class="text-xs text-slate-400 font-medium mt-0.5">
+                                        Google &bull; Coursera &bull; 9 Courses
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
+                                Jul 2026
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            End-to-end analytical workflow: data cleaning, analytical queries in SQL, spreadsheets, Tableau visualization, and Python programming for thoughtful business decision-making.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 mt-3 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">ID: 2P3H8W9XP3CR</span>
+                        <a href="https://coursera.org/verify/professional-cert/2P3H8W9XP3CR" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#29d8ff] hover:underline">
+                            <span>Verify Credential</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 5: IBM Data Analyst -->
+                <div class="p-5 rounded-2xl bg-[#082231]/95 border border-white/10 hover:border-[#29d8ff]/50 transition-all flex flex-col justify-between shadow-lg group">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-[#29d8ff]/15 text-[#29d8ff] border border-[#29d8ff]/30 flex items-center justify-center shrink-0 text-base font-black">
+                                    IBM
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors leading-snug">
+                                        IBM Data Analyst
+                                    </h3>
+                                    <p class="text-xs text-slate-400 font-medium mt-0.5">
+                                        IBM &bull; Coursera &bull; 11 Courses
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#29d8ff]/15 text-[#29d8ff] border border-[#29d8ff]/30 shrink-0">
+                                Aug 2026
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Hands-on practice across 11 courses: Excel dashboards, SQL &amp; relational databases, Python, Jupyter Notebooks, and Cognos Analytics for actionable enterprise reporting.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 mt-3 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">ID: V5E8XKCXEVZN</span>
+                        <a href="https://coursera.org/verify/professional-cert/V5E8XKCXEVZN" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#29d8ff] hover:underline">
+                            <span>Verify Credential</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 6: IBM Machine Learning -->
+                <div class="p-5 rounded-2xl bg-[#082231]/95 border border-white/10 hover:border-[#29d8ff]/50 transition-all flex flex-col justify-between shadow-lg group">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 border border-purple-500/30 flex items-center justify-center shrink-0 text-base font-black">
+                                    IBM
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-[#29d8ff] transition-colors leading-snug">
+                                        IBM Machine Learning
+                                    </h3>
+                                    <p class="text-xs text-slate-400 font-medium mt-0.5">
+                                        IBM &bull; Coursera &bull; 6 Courses
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-500/15 text-purple-400 border border-purple-500/30 shrink-0">
+                                Sep 2026
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Core machine learning expertise: Supervised Learning (Regression &amp; Classification), Unsupervised Learning, Deep Learning, Reinforcement Learning, Time Series Analysis, and Survival Analysis.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 mt-3 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">ID: 0DGMFTXQX30J</span>
+                        <a href="https://coursera.org/verify/professional-cert/0DGMFTXQX30J" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#29d8ff] hover:underline">
+                            <span>Verify Credential</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. SKILLS & TOOLS SECTION (Larger & Touch-Friendly)
+             ================================================================= -->
+        <section aria-labelledby="skills-heading" class="space-y-4">
+            <h2 id="skills-heading" class="text-sm sm:text-base font-bold uppercase tracking-wider text-slate-300 px-1">
+                Skills &amp; Tools
+            </h2>
+
+            <div class="p-5 sm:p-7 rounded-3xl bg-[#082231]/95 border border-white/10 shadow-xl">
+                <div class="flex flex-wrap gap-2.5 sm:gap-3">
+                    <span class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-sm sm:text-base font-semibold bg-[#051824] text-slate-100 border border-white/10 hover:border-[#29d8ff]/50 transition-colors shadow-sm">
+                        <i class="fa-solid fa-database text-[#29d8ff] text-base"></i> SQL
+                    </span>
+
+                    <span class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-sm sm:text-base font-semibold bg-[#051824] text-slate-100 border border-white/10 hover:border-[#29d8ff]/50 transition-colors shadow-sm">
+                        <i class="fa-brands fa-python text-sky-400 text-base"></i> Python
+                    </span>
+
+                    <span class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-sm sm:text-base font-semibold bg-[#051824] text-slate-100 border border-white/10 hover:border-[#29d8ff]/50 transition-colors shadow-sm">
+                        <i class="fa-solid fa-chart-column text-amber-400 text-base"></i> Power BI
+                    </span>
+
+                    <span class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-sm sm:text-base font-semibold bg-[#051824] text-slate-100 border border-white/10 hover:border-[#29d8ff]/50 transition-colors shadow-sm">
+                        <i class="fa-solid fa-file-excel text-emerald-400 text-base"></i> Excel
+                    </span>
+
+                    <span class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-sm sm:text-base font-semibold bg-[#051824] text-slate-100 border border-white/10 hover:border-[#29d8ff]/50 transition-colors shadow-sm">
+                        <i class="fa-solid fa-calculator text-amber-400 text-base"></i> DAX
+                    </span>
+
+                    <span class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-sm sm:text-base font-semibold bg-[#051824] text-slate-100 border border-white/10 hover:border-[#29d8ff]/50 transition-colors shadow-sm">
+                        <i class="fa-solid fa-filter text-purple-400 text-base"></i> ETL
+                    </span>
+
+                    <span class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-sm sm:text-base font-semibold bg-[#051824] text-slate-100 border border-white/10 hover:border-[#29d8ff]/50 transition-colors shadow-sm">
+                        <i class="fa-solid fa-server text-cyan-400 text-base"></i> Data Warehousing
+                    </span>
+
+                    <span class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-sm sm:text-base font-semibold bg-[#051824] text-slate-100 border border-white/10 hover:border-[#29d8ff]/50 transition-colors shadow-sm">
+                        <i class="fa-solid fa-diagram-project text-indigo-400 text-base"></i> Data Modeling
+                    </span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =================================================================
+         7. CLEAN FOOTER (Larger text & touch targets)
+         ================================================================= -->
+    <footer class="border-t border-white/10 mt-6 bg-[#101822]/75 backdrop-blur-[2px]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm sm:text-base text-slate-300 text-center sm:text-left">
+            <p>
+                <strong class="font-bold text-white">Youssef Haitham</strong> &middot; <a href="mailto:Youssef.Haitham88@gmail.com" class="text-[#29d8ff] hover:underline font-semibold break-all">Youssef.Haitham88@gmail.com</a> &middot; &copy; <span id="current-year"></span>
+            </p>
+            <div class="flex items-center gap-6">
+                <a href="https://linkedin.com/in/yhm2000" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-[#29d8ff] transition-colors p-1 text-lg">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/YH-DataAnalyst" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-[#29d8ff] transition-colors p-1 text-lg">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+         MODAL 1: FULL-SIZE INFOGRAPHIC / CASE STUDY MODAL
+         ================================================================= -->
+    <div id="infographic-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+        <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#071f2d] border border-white/10 shadow-2xl p-4 sm:p-6 space-y-4 text-slate-100">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#29d8ff]">DIGILIANS Capstone Project</span>
+                    <h3 id="modal-project-title" class="text-lg sm:text-2xl font-bold text-white mt-0.5">
+                        Meridian Retail Group — Smart Supply Chain BI
+                    </h3>
+                </div>
+                <button onclick="closeModal('infographic-modal')" aria-label="Close modal" class="p-2 sm:p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Full-Width High-Res Poster Image -->
+            <div class="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-inner">
+                <img 
+                    src="assets/meridian_infographic.jpg" 
+                    onerror="this.onerror=null;this.src='meridian_infographic.jpg';"
+                    alt="Meridian Retail Group — Full Capstone Infographic Poster" 
+                    class="w-full h-auto object-contain"
+                >
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="https://mostafaabdelmohsen1.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#29d8ff] hover:underline inline-flex items-center gap-1.5 break-all">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span>Open Live Web Application</span>
+                    </a>
+                    <a href="assets/meridian_infographic.jpg" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-slate-300 hover:text-[#29d8ff] inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-maximize"></i>
+                        <span>View Raw 2K Poster</span>
+                    </a>
+                </div>
+                <button onclick="closeModal('infographic-modal')" class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm sm:text-base font-bold bg-[#29d8ff] text-[#051923] hover:bg-[#5ce1ff] transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         MODAL 2: FULL-SIZE SUPER SALES PRESENTATION MODAL (3 SLIDES)
+         ================================================================= -->
+    <div id="supersales-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-sales-title">
+        <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#071f2d] border border-white/10 shadow-2xl p-4 sm:p-6 space-y-6 text-slate-100">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400">Power BI Intelligence Case Study</span>
+                    <h3 id="modal-sales-title" class="text-lg sm:text-2xl font-bold text-white mt-0.5">
+                        Super Sales Performance &amp; Profitability Intelligence
+                    </h3>
+                </div>
+                <button onclick="closeModal('supersales-modal')" aria-label="Close modal" class="p-2 sm:p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Slides Presentation Stack -->
+            <div class="space-y-6">
+                <!-- Slide 1: Overview -->
+                <div class="space-y-2">
+                    <div class="text-xs sm:text-sm font-bold text-slate-300 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-300 inline-flex items-center justify-center text-xs">1</span>
+                            <span>Project Overview &amp; Executive Dashboard</span>
+                        </div>
+                        <a href="assets/super_sales_overview.jpg" target="_blank" rel="noopener noreferrer" class="text-xs text-[#29d8ff] hover:underline inline-flex items-center gap-1 font-semibold">
+                            <span>View Full HD</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-inner">
+                        <img 
+                            src="assets/super_sales_overview.jpg" 
+                            onerror="this.onerror=null;this.src='super_sales_overview.jpg';"
+                            alt="Super Sales Dashboard Overview" 
+                            class="w-full h-auto object-contain"
+                        >
+                    </div>
+                </div>
+
+                <!-- Slide 2: Features & Tech Stack -->
+                <div class="space-y-2">
+                    <div class="text-xs sm:text-sm font-bold text-slate-300 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-300 inline-flex items-center justify-center text-xs">2</span>
+                            <span>Key Features &amp; Technical Stack Architecture</span>
+                        </div>
+                        <a href="assets/super_sales_features.jpg" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-400 hover:underline inline-flex items-center gap-1 font-semibold">
+                            <span>View Full HD</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-inner">
+                        <img 
+                            src="assets/super_sales_features.jpg" 
+                            onerror="this.onerror=null;this.src='super_sales_features.jpg';"
+                            alt="Key Features and Technical Stack" 
+                            class="w-full h-auto object-contain"
+                        >
+                    </div>
+                </div>
+
+                <!-- Slide 3: Business Insights -->
+                <div class="space-y-2">
+                    <div class="text-xs sm:text-sm font-bold text-slate-300 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-300 inline-flex items-center justify-center text-xs">3</span>
+                            <span>Business Insights &amp; Strategic Value Delivered</span>
+                        </div>
+                        <a href="assets/super_sales_insights.jpg" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-400 hover:underline inline-flex items-center gap-1 font-semibold">
+                            <span>View Full HD</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-inner">
+                        <img 
+                            src="assets/super_sales_insights.jpg" 
+                            onerror="this.onerror=null;this.src='super_sales_insights.jpg';"
+                            alt="Business Insights Delivered" 
+                            class="w-full h-auto object-contain"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="flex items-center justify-end pt-2 border-t border-white/10">
+                <button onclick="closeModal('supersales-modal')" class="px-6 py-2.5 rounded-xl text-sm sm:text-base font-bold bg-amber-400 text-[#051923] hover:bg-amber-300 transition-colors">
+                    Close Presentation
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-xl bg-[#0a293b] border border-[#29d8ff]/30 text-white text-sm font-semibold shadow-2xl transition-all">
+        <i class="fa-solid fa-circle-check text-[#29d8ff] text-base"></i>
+        <span id="toast-message">Link copied to clipboard!</span>
+    </div>
+
+    <!-- =================================================================
+         INTERACTIVE JAVASCRIPT (Modals, Clipboard)
+         ================================================================= -->
+    <script>
+        localStorage.removeItem('portfolio-theme');
+
+        // 1. Set current copyright year automatically
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 2. Modal Controls (Infographic & Super Sales Modals)
+        function openInfographicModal() {
+            const modal = document.getElementById('infographic-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openSuperSalesModal() {
+            const modal = document.getElementById('supersales-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'infographic-modal') closeModal('infographic-modal');
+            if (e.target.id === 'supersales-modal') closeModal('supersales-modal');
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('infographic-modal');
+                closeModal('supersales-modal');
+            }
+        });
+
+        // 3. Copy Portfolio URL with fallback execCommand & custom toast
+        function copyPortfolioLink() {
+            const url = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Portfolio link copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy link automatically.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
