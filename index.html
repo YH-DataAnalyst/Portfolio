@@ -685,7 +685,7 @@
     c.segment_name,
     <span class="tok-fn">COUNT_BIG</span>(f.order_id) <span class="tok-kw">AS</span> order_volume,
     <span class="tok-fn">SUM</span>(f.sales_amount)   <span class="tok-kw">AS</span> gross_revenue,
-    <span class="tok-fn">SUM</span>(f.net_profit)     <span class="tok-kw">AS</span> net_margin
+    <span class="tok-fn">SUM</span>(f.net_profit)     <span class="tok-kw">AS</span> net_profit
 <span class="tok-kw">FROM</span> dw.fact_transactions f
 <span class="tok-kw">INNER JOIN</span> dw.dim_calendar d <span class="tok-kw">ON</span> f.date_key = d.date_key
 <span class="tok-kw">INNER JOIN</span> dw.dim_segment  c <span class="tok-kw">ON</span> f.segment_key = c.segment_key
