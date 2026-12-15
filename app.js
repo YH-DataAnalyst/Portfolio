@@ -1,5 +1,5 @@
 // ==========================================================================
-// Youssef Haitham — Portfolio Interactions, Accessibility & Responsive UX
+// Youssef Haitham — Data Analyst Portfolio Interactions & Analytics Explorer
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,8 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollProgress();
     initScrollSpy();
     initRevealAnimations();
+    initCounters();
+    initKpiExplorer();
     initMethodologyTabs();
     initCredentialFilter();
+    initSkillInspector();
     initMobileMenu();
     initSlideDeckControls();
 });
@@ -96,7 +99,104 @@ function initRevealAnimations() {
 }
 
 // --------------------------------------------------------------------------
-// 4. Technical Blueprint Tabs (Validation Gate / DAX / T-SQL)
+// 4. Animated KPI Counters
+// --------------------------------------------------------------------------
+function initCounters() {
+    const counters = document.querySelectorAll('[data-count-target]');
+    if (!counters.length) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        counters.forEach((el) => {
+            el.textContent = el.getAttribute('data-count-final') || el.textContent;
+        });
+        return;
+    }
+
+    const animateEl = (el) => {
+        const target = parseFloat(el.getAttribute('data-count-target'));
+        const prefix = el.getAttribute('data-count-prefix') || '';
+        const suffix = el.getAttribute('data-count-suffix') || '';
+        const decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+        const duration = 950;
+        const start = performance.now();
+
+        const step = (now) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const val = target * eased;
+            const formatted = decimals > 0
+                ? val.toFixed(decimals)
+                : Math.round(val).toLocaleString('en-US');
+            el.textContent = `${prefix}${formatted}${suffix}`;
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                el.textContent = el.getAttribute('data-count-final') || `${prefix}${formatted}${suffix}`;
+            }
+        };
+
+        requestAnimationFrame(step);
+    };
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        animateEl(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.3 }
+        );
+        counters.forEach((c) => observer.observe(c));
+    } else {
+        counters.forEach(animateEl);
+    }
+}
+
+// --------------------------------------------------------------------------
+// 5. Interactive Data Analytics KPI Explorer
+// --------------------------------------------------------------------------
+function initKpiExplorer() {
+    const tabs = document.querySelectorAll('[data-explorer-tab]');
+    const panels = document.querySelectorAll('[data-explorer-panel]');
+    if (!tabs.length) return;
+
+    tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-explorer-tab');
+
+            tabs.forEach((t) => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+
+            panels.forEach((panel) => {
+                const match = panel.getAttribute('data-explorer-panel') === target;
+                panel.classList.toggle('hidden', !match);
+                if (match) {
+                    // Re-trigger bar animations cleanly
+                    panel.querySelectorAll('.chart-bar-fill').forEach((bar) => {
+                        const finalW = bar.getAttribute('data-bar-width');
+                        bar.style.width = '0%';
+                        requestAnimationFrame(() => {
+                            requestAnimationFrame(() => {
+                                bar.style.width = finalW;
+                            });
+                        });
+                    });
+                }
+            });
+        });
+    });
+}
+
+// --------------------------------------------------------------------------
+// 6. Technical Blueprint Tabs (Validation Gate / DAX / T-SQL)
 // --------------------------------------------------------------------------
 function initMethodologyTabs() {
     const tabs = document.querySelectorAll('[data-method-tab]');
@@ -121,7 +221,7 @@ function initMethodologyTabs() {
 }
 
 // --------------------------------------------------------------------------
-// 5. Credential Filter (All / Microsoft / Google / IBM)
+// 7. Credential Filter (All / Microsoft / Google / IBM)
 // --------------------------------------------------------------------------
 function initCredentialFilter() {
     const filterButtons = document.querySelectorAll('[data-cert-filter]');
@@ -132,12 +232,12 @@ function initCredentialFilter() {
             const filter = btn.getAttribute('data-cert-filter');
 
             filterButtons.forEach((b) => {
-                b.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-500/45');
-                b.classList.add('bg-slate-900/70', 'text-slate-300', 'border-slate-700/60');
+                b.classList.remove('bg-blue-500/20', 'text-cyan-300', 'border-blue-500/50');
+                b.classList.add('bg-slate-900/75', 'text-slate-300', 'border-slate-700/60');
                 b.setAttribute('aria-pressed', 'false');
             });
-            btn.classList.remove('bg-slate-900/70', 'text-slate-300', 'border-slate-700/60');
-            btn.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-500/45');
+            btn.classList.remove('bg-slate-900/75', 'text-slate-300', 'border-slate-700/60');
+            btn.classList.add('bg-blue-500/20', 'text-cyan-300', 'border-blue-500/50');
             btn.setAttribute('aria-pressed', 'true');
 
             cards.forEach((card) => {
@@ -149,7 +249,31 @@ function initCredentialFilter() {
 }
 
 // --------------------------------------------------------------------------
-// 6. Mobile Navigation Drawer
+// 8. Interactive Skill Inspector
+// --------------------------------------------------------------------------
+function initSkillInspector() {
+    const pills = document.querySelectorAll('[data-skill-detail]');
+    const titleEl = document.getElementById('skill-inspector-title');
+    const bodyEl = document.getElementById('skill-inspector-body');
+    if (!pills.length || !titleEl || !bodyEl) return;
+
+    pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+            pills.forEach((p) => {
+                p.classList.remove('selected');
+                p.setAttribute('aria-pressed', 'false');
+            });
+            pill.classList.add('selected');
+            pill.setAttribute('aria-pressed', 'true');
+
+            titleEl.textContent = pill.textContent.trim();
+            bodyEl.textContent = pill.getAttribute('data-skill-detail');
+        });
+    });
+}
+
+// --------------------------------------------------------------------------
+// 9. Mobile Navigation Drawer
 // --------------------------------------------------------------------------
 function initMobileMenu() {
     const toggleBtn = document.getElementById('mobile-menu-btn');
@@ -177,8 +301,8 @@ function initMobileMenu() {
         }
     });
 
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', closeMenu);
+    mobileMenu.querySelectorAll('a, button').forEach((item) => {
+        item.addEventListener('click', closeMenu);
     });
 
     window.addEventListener('resize', () => {
@@ -187,7 +311,7 @@ function initMobileMenu() {
 }
 
 // --------------------------------------------------------------------------
-// 7. Super Sales Slide Deck Interactive Controls inside Modal
+// 10. Super Sales Slide Deck Interactive Controls inside Modal
 // --------------------------------------------------------------------------
 let currentSlideIndex = 1;
 const totalSlides = 3;
@@ -227,7 +351,7 @@ window.setActiveSlide = setActiveSlide;
 window.stepSlide = stepSlide;
 
 // --------------------------------------------------------------------------
-// 8. Case Study Modals & Keyboard Accessibility
+// 11. Modals (Infographic, Super Sales Deck, Interactive Contact Hub)
 // --------------------------------------------------------------------------
 function openModal(modalId) {
     const modal = document.getElementById(modalId);
@@ -258,12 +382,14 @@ window.closeModal = closeModal;
 window.addEventListener('click', (e) => {
     if (e.target.id === 'infographic-modal') closeModal('infographic-modal');
     if (e.target.id === 'supersales-modal') closeModal('supersales-modal');
+    if (e.target.id === 'contact-modal') closeModal('contact-modal');
 });
 
 window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeModal('infographic-modal');
         closeModal('supersales-modal');
+        closeModal('contact-modal');
     }
 
     const salesModal = document.getElementById('supersales-modal');
@@ -274,7 +400,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 // --------------------------------------------------------------------------
-// 9. Clipboard Helpers & Toast Feedback
+// 12. Clipboard Helpers & Toast Feedback
 // --------------------------------------------------------------------------
 function copyText(text, successMsg) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -309,8 +435,13 @@ function copyEmailAddress() {
     copyText('Youssef.Haitham88@gmail.com', 'Email Youssef.Haitham88@gmail.com copied!');
 }
 
+function copyPhoneNumber() {
+    copyText('+20 100 345 5122', 'Phone +20 100 345 5122 copied!');
+}
+
 window.copyPortfolioLink = copyPortfolioLink;
 window.copyEmailAddress = copyEmailAddress;
+window.copyPhoneNumber = copyPhoneNumber;
 
 let toastTimer;
 function showToast(message) {
