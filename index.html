@@ -683,7 +683,7 @@
 <pre class="font-mono-num text-xs sm:text-[13px] leading-relaxed text-slate-200 whitespace-pre"><code><span class="tok-kw">SELECT</span>
     d.fiscal_quarter,
     c.segment_name,
-    <span class="tok-fn">COUNT_BIG</span>(f.order_id) <span class="tok-kw">AS</span> order_volume,
+    <span class="tok-fn">COUNT</span>(f.order_id) <span class="tok-kw">AS</span> order_volume,
     <span class="tok-fn">SUM</span>(f.sales_amount)   <span class="tok-kw">AS</span> gross_revenue,
     <span class="tok-fn">SUM</span>(f.net_profit)     <span class="tok-kw">AS</span> net_profit
 <span class="tok-kw">FROM</span> dw.fact_transactions f
